@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BOC Inner Healing Conference — Participant Agreement</title>
+  <style>
+    :root {
+      --blue: #0b1e3d;
+      --blue-mid: #162f5c;
+      --blue-light: #1e4080;
+      --gold: #b8912a;
+      --gold-light: #d4a93a;
+      --green: #1e6b2e;
+      --green-light: #27913f;
+      --gray: #eef1f7;
+      --border: #c8d0e0;
+      --text: #0e1828;
+      --muted: #556070;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--blue);
+      min-height: 100vh;
+      color: var(--text);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ── App header ── */
+    .app-header {
+      background: var(--blue);
+      padding: 16px 20px 0;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      opacity: 0.6;
+      text-align: center;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .progress-bar {
+      height: 4px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 2px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--gold-light);
+      border-radius: 2px;
+      transition: width 0.4s ease;
+    }
+    .step-counter {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.45);
+      text-align: right;
+      margin-top: 6px;
+      padding-bottom: 10px;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: white;
+      margin: 10px 14px;
+      border-radius: 22px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 6px 32px rgba(0,0,0,0.28);
+      min-height: calc(100vh - 160px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Welcome ── */
+    .welcome-icon { font-size: 3rem; text-align: center; margin-bottom: 14px; }
+    .welcome-title {
+      font-size: 1.25rem; font-weight: 800;
+      color: var(--blue); text-align: center;
+      line-height: 1.25; margin-bottom: 5px;
+    }
+    .welcome-sub {
+      font-size: 0.82rem; color: var(--muted);
+      text-align: center; margin-bottom: 20px;
+    }
+    .welcome-badge {
+      display: block; width: fit-content;
+      margin: 0 auto 26px;
+      background: var(--blue); color: white;
+      border-radius: 20px; padding: 6px 18px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px;
+    }
+    .welcome-body {
+      font-size: 0.88rem; line-height: 1.7; color: var(--text); flex: 1;
+    }
+    .welcome-body p { margin-bottom: 12px; }
+    .welcome-body ul { padding-left: 18px; margin-bottom: 12px; }
+    .welcome-body li { margin-bottom: 5px; }
+
+    /* ── Agreement sections ── */
+    .section-num {
+      font-size: 0.7rem; font-weight: 700;
+      color: var(--gold); letter-spacing: 1px;
+      text-transform: uppercase; margin-bottom: 5px;
+    }
+    .section-title {
+      font-size: 1.1rem; font-weight: 800;
+      color: var(--blue); margin-bottom: 22px; line-height: 1.25;
+    }
+    .agree-list {
+      flex: 1; display: flex; flex-direction: column; gap: 10px;
+    }
+    .agree-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px 15px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      user-select: none;
+    }
+    .agree-item.checked {
+      border-color: var(--blue);
+      background: rgba(11,30,61,0.04);
+    }
+    .agree-box {
+      width: 24px; height: 24px; border-radius: 7px;
+      border: 2px solid var(--border);
+      flex-shrink: 0; margin-top: 1px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s;
+    }
+    .agree-item.checked .agree-box {
+      background: var(--blue); border-color: var(--blue);
+    }
+    .agree-item.checked .agree-box::after {
+      content: '';
+      width: 6px; height: 10px;
+      border: 2.5px solid white;
+      border-top: none; border-left: none;
+      transform: rotate(45deg);
+      margin-bottom: 3px;
+    }
+    .agree-text {
+      font-size: 0.87rem; line-height: 1.5; color: var(--text);
+    }
+    .all-done-msg {
+      margin-top: 14px;
+      padding: 12px;
+      background: rgba(30,107,46,0.08);
+      border: 1.5px solid rgba(30,107,46,0.28);
+      border-radius: 12px;
+      text-align: center;
+      font-size: 0.82rem; font-weight: 600;
+      color: var(--green-light);
+      display: none;
+    }
+    .all-done-msg.show { display: block; }
+
+    /* ── Info form ── */
+    .form-group { margin-bottom: 18px; }
+    .form-label {
+      display: block;
+      font-size: 0.75rem; font-weight: 700;
+      color: var(--muted); text-transform: uppercase;
+      letter-spacing: 0.6px; margin-bottom: 8px;
+    }
+    .form-label .req { color: #dc2626; }
+    .form-input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 16px; /* prevents iOS zoom */
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      background: white;
+      font-family: inherit;
+      transition: border-color 0.15s;
+    }
+    .form-input:focus { outline: none; border-color: var(--blue); }
+
+    /* ── Signature ── */
+    .sig-instr {
+      font-size: 0.84rem; color: var(--muted);
+      text-align: center; margin-bottom: 14px;
+    }
+    .sig-wrap {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      background: #fafafa;
+      touch-action: none;
+    }
+    .sig-wrap canvas {
+      display: block; width: 100%; cursor: crosshair;
+    }
+    .sig-hint {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; color: rgba(0,0,0,0.2);
+      pointer-events: none; user-select: none;
+    }
+    .sig-clear-btn {
+      display: block; text-align: right;
+      font-size: 0.78rem; color: var(--muted);
+      text-decoration: underline; cursor: pointer;
+      margin-top: 8px;
+    }
+    .sig-decl {
+      font-size: 0.82rem; line-height: 1.65;
+      color: var(--muted); margin-top: 16px;
+      padding: 14px; background: var(--gray);
+      border-radius: 12px;
+    }
+
+    /* ── Done ── */
+    .done-wrap {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 20px 0;
+    }
+    .done-icon { font-size: 4rem; margin-bottom: 18px; }
+    .done-title {
+      font-size: 1.4rem; font-weight: 800;
+      color: var(--blue); text-align: center; margin-bottom: 8px;
+    }
+    .done-sub {
+      font-size: 0.88rem; color: var(--muted);
+      text-align: center; line-height: 1.6; margin-bottom: 26px;
+    }
+    .done-ref {
+      background: var(--gray); border-radius: 14px;
+      padding: 16px 24px; text-align: center; margin-bottom: 28px;
+    }
+    .done-ref-label {
+      font-size: 0.72rem; font-weight: 700;
+      color: var(--muted); letter-spacing: 0.8px;
+      text-transform: uppercase; margin-bottom: 6px;
+    }
+    .done-ref-code {
+      font-size: 1.35rem; font-weight: 800;
+      color: var(--blue); letter-spacing: 3px;
+    }
+    .done-prayer {
+      font-size: 0.84rem; font-style: italic;
+      line-height: 1.7; color: var(--muted);
+      text-align: center; border-top: 1px solid var(--border);
+      padding-top: 22px; margin-top: auto;
+    }
+
+    /* ── Nav ── */
+    .nav-row {
+      display: flex; gap: 12px;
+      margin: 10px 14px 20px;
+    }
+    .btn {
+      flex: 1; padding: 16px;
+      border: none; border-radius: 14px;
+      font-size: 1rem; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+      transition: transform 0.12s, opacity 0.12s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-back {
+      background: rgba(255,255,255,0.1); color: white;
+      flex: 0 0 80px;
+    }
+    .btn-next {
+      background: var(--gold-light); color: var(--blue);
+    }
+    .btn-next:disabled {
+      background: rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.35);
+      cursor: default;
+    }
+    .btn-submit {
+      background: var(--green-light); color: white;
+    }
+    .btn-submit:disabled {
+      background: rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.35);
+      cursor: default;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-header" id="appHeader">
+  <div class="header-title">Body of Christ Harvest Ministry</div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill" style="width:0%"></div>
+  </div>
+  <div class="step-counter" id="stepCounter"></div>
+</div>
+
+<div class="card" id="card"></div>
+
+<div class="nav-row" id="navRow">
+  <button class="btn btn-back" id="btnBack">← Back</button>
+  <button class="btn btn-next" id="btnNext">Begin →</button>
+</div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js';
+import { getFirestore, collection, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBmYosjWaGpoeqtUiFyzQnsWXDbbatrFb4",
+  authDomain: "boc-21-fast.firebaseapp.com",
+  projectId: "boc-21-fast",
+  storageBucket: "boc-21-fast.firebasestorage.app",
+  messagingSenderId: "43383321337",
+  appId: "1:43383321337:web:4096d70b289761cd016828"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// ── Agreement data ────────────────────────────────────────────────────────────
+const AGREEMENTS = [
+  {
+    id: 'confidentiality', num: '1',
+    title: 'Confidentiality Agreement',
+    items: [
+      'I will keep any personal information completely confidential.',
+      'I will not share any participant\'s story with anyone outside this gathering.',
+      'I will not take photographs, videos, or audio recordings without permission.',
+      'I will handle the privacy and dignity of others with respect.',
+    ]
+  },
+  {
+    id: 'respect', num: '2',
+    title: 'Agreement of Respect and Love',
+    items: [
+      'I will treat every participant with love, patience, and honor.',
+      'I will avoid criticism, judgment, and comparing myself with others.',
+      'I will not interrupt or interfere when people are sharing their stories.',
+      'I will submit to the leaders of this program and to the established order.',
+    ]
+  },
+  {
+    id: 'responsibility', num: '3',
+    title: 'Personal Responsibility and Openness',
+    items: [
+      'I will come honestly and authentically, without hiding or pretending.',
+      'I will participate actively in prayer, teaching, and group activities.',
+      'I will follow the leaders\' instructions.',
+      'I will speak openly when I feel confused or overwhelmed during this process.',
+    ]
+  },
+  {
+    id: 'group', num: '4',
+    title: 'Group Connection (5–1 Structure)',
+    items: [
+      'I will attend fellowship and group meetings consistently.',
+      'I will help build trust among the members of my group.',
+      'I will pray for others and continue my relationships even after this conference.',
+    ]
+  },
+  {
+    id: 'spirit', num: '5',
+    title: 'Guarding the Spirit',
+    items: [
+      'I will participate wholeheartedly in worship and teachings.',
+      'I will avoid gossip and negative attitudes that distract focus.',
+      'I will not bring in arguments or conflicts that damage unity.',
+    ]
+  },
+  {
+    id: 'time', num: '6',
+    title: 'Time Stewardship and Order',
+    items: [
+      'I will arrive on time for all training sessions.',
+      'I will honor and properly use times of silence and prayer.',
+      'I will inform the leaders in advance if I must be absent.',
+    ]
+  },
+  {
+    id: 'emotional', num: '7',
+    title: 'Emotional and Spiritual Safety',
+    items: [
+      'I will remain steady in the process and not withdraw suddenly.',
+      'I will ask the leaders for help when I feel emotionally heavy or troubled.',
+    ]
+  },
+  {
+    id: 'relationships', num: '8',
+    title: 'Healthy Relationships',
+    items: [
+      'I will maintain healthy boundaries.',
+      'I will not form special relationships during the retreat that may distract focus.',
+    ]
+  },
+  {
+    id: 'continuing', num: '9',
+    title: 'Continuing the Journey After the Conference',
+    items: [
+      'I will continue participating in follow-up groups.',
+      'I will apply what I have learned in my daily life.',
+    ]
+  },
+];
+
+// Steps: 0=welcome, 1-9=agreements, 10=info, 11=signature, 12=done
+const TOTAL = 13;
+const INFO_STEP = 10;
+const SIG_STEP  = 11;
+const DONE_STEP = 12;
+
+// ── State ─────────────────────────────────────────────────────────────────────
+let step = 0;
+let checked = {}; // id -> Set of indices
+let formData = { name:'', phone:'', email:'', date:'', groupLeader:'' };
+let sigData = null;
+let sigHasContent = false;
+let submissionRef = null;
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+const $ = id => document.getElementById(id);
+function esc(s) {
+  return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function updateHeader() {
+  const pct = step === DONE_STEP ? 100 : Math.round((step / (TOTAL - 1)) * 100);
+  $('progressFill').style.width = pct + '%';
+  if (step === 0) $('stepCounter').textContent = '';
+  else if (step === DONE_STEP) $('stepCounter').textContent = 'Complete ✓';
+  else $('stepCounter').textContent = `Step ${step} of ${TOTAL - 2}`;
+}
+
+// ── Render ────────────────────────────────────────────────────────────────────
+function render() {
+  updateHeader();
+  const card = $('card');
+  const btnNext = $('btnNext');
+  const btnBack = $('btnBack');
+
+  btnBack.style.display = (step === 0 || step === DONE_STEP) ? 'none' : '';
+
+  if (step === 0)           renderWelcome(card, btnNext);
+  else if (step <= 9)       renderAgree(card, btnNext, AGREEMENTS[step - 1]);
+  else if (step === INFO_STEP) renderInfo(card, btnNext);
+  else if (step === SIG_STEP)  renderSig(card, btnNext);
+  else                         renderDone(card, btnNext);
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Welcome ───────────────────────────────────────────────────────────────────
+function renderWelcome(card, btn) {
+  btn.textContent = 'Begin →';
+  btn.disabled = false;
+  btn.className = 'btn btn-next';
+
+  card.innerHTML = `
+    <div class="welcome-icon">✝️</div>
+    <div class="welcome-title">Body of Christ Harvest Ministry<br>Inner Healing Conference</div>
+    <div class="welcome-sub">March 25–31, 2026 · Virginia</div>
+    <span class="welcome-badge">Participant Commitment Agreement</span>
+    <div class="welcome-body">
+      <p><strong>Building a Mature and Strong Spiritual Identity</strong></p>
+      <p>This Inner Identity Healing Conference is a spiritual appointment prepared so that, through the truth of the Word of God and through the counsel and power of the Holy Spirit, our lives may be renewed, healed, corrected, strengthened, and set free.</p>
+      <p>This gathering is a place where:</p>
+      <ul>
+        <li>Our hearts are fully opened to God</li>
+        <li>We come to know the truth</li>
+        <li>Our wounded identity is restored</li>
+        <li>We are set free from the captivity of the enemy</li>
+        <li>We step into a new spiritual level</li>
+        <li>We are equipped with strength for the next stage of our journey</li>
+      </ul>
+      <p>Every participant must agree to walk in <strong>honor, responsibility, and confidentiality</strong> during this spiritual training and retreat.</p>
+      <p>Please read each section carefully and check each commitment before proceeding.</p>
+    </div>
+  `;
+}
+
+// ── Agreement ─────────────────────────────────────────────────────────────────
+function renderAgree(card, btn, data) {
+  if (!checked[data.id]) checked[data.id] = new Set();
+  const s = checked[data.id];
+  const allDone = s.size === data.items.length;
+
+  btn.textContent = 'Next →';
+  btn.disabled = !allDone;
+  btn.className = 'btn btn-next';
+
+  card.innerHTML = `
+    <div class="section-num">Section ${data.num} of 9</div>
+    <div class="section-title">${data.title}</div>
+    <div class="agree-list" id="agreeList">
+      ${data.items.map((item, i) => `
+        <div class="agree-item${s.has(i) ? ' checked' : ''}" data-i="${i}">
+          <div class="agree-box"></div>
+          <div class="agree-text">${item}</div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="all-done-msg${allDone ? ' show' : ''}">✓ All commitments confirmed</div>
+  `;
+
+  card.querySelectorAll('.agree-item').forEach(el => {
+    el.addEventListener('click', () => {
+      const i = +el.dataset.i;
+      s.has(i) ? s.delete(i) : s.add(i);
+      renderAgree(card, btn, data);
+    });
+  });
+}
+
+// ── Info ──────────────────────────────────────────────────────────────────────
+function renderInfo(card, btn) {
+  btn.textContent = 'Review & Sign →';
+  btn.className = 'btn btn-next';
+  const today = new Date().toISOString().split('T')[0];
+
+  card.innerHTML = `
+    <div class="section-num">Almost Done</div>
+    <div class="section-title">Your Information</div>
+    <div style="flex:1">
+      <div class="form-group">
+        <label class="form-label">Full Name <span class="req">*</span></label>
+        <input class="form-input" id="inp-name" type="text" placeholder="Your full name"
+          value="${esc(formData.name)}" autocomplete="name" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number <span class="req">*</span></label>
+        <input class="form-input" id="inp-phone" type="tel" placeholder="Your phone number"
+          value="${esc(formData.phone)}" autocomplete="tel" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" id="inp-email" type="email" placeholder="Your email (optional)"
+          value="${esc(formData.email)}" autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Date <span class="req">*</span></label>
+        <input class="form-input" id="inp-date" type="date" value="${formData.date || today}" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Group Leader Name</label>
+        <input class="form-input" id="inp-leader" type="text" placeholder="Your group leader (optional)"
+          value="${esc(formData.groupLeader)}" />
+      </div>
+    </div>
+  `;
+
+  const validate = () => {
+    formData.name = $('inp-name').value.trim();
+    formData.phone = $('inp-phone').value.trim();
+    formData.email = $('inp-email').value.trim();
+    formData.date = $('inp-date').value;
+    formData.groupLeader = $('inp-leader').value.trim();
+    btn.disabled = !formData.name || !formData.phone || !formData.date;
+  };
+  ['inp-name','inp-phone','inp-email','inp-date','inp-leader'].forEach(id => {
+    document.getElementById(id)?.addEventListener('input', validate);
+  });
+  validate();
+}
+
+// ── Signature ─────────────────────────────────────────────────────────────────
+let sigCanvas = null, sigCtx = null, sigIsDrawing = false;
+
+function renderSig(card, btn) {
+  btn.textContent = 'Submit Agreement ✓';
+  btn.className = 'btn btn-submit';
+  btn.disabled = !sigHasContent;
+
+  card.innerHTML = `
+    <div class="section-num">Final Step</div>
+    <div class="section-title">Your Signature</div>
+    <p class="sig-instr">Sign in the box below with your finger or mouse</p>
+    <div class="sig-wrap" id="sigWrap">
+      <canvas id="sigCanvas" height="200"></canvas>
+      <div class="sig-hint" id="sigHint">Sign here</div>
+    </div>
+    <span class="sig-clear-btn" id="sigClear">Clear</span>
+    <div class="sig-decl">
+      I understand the purpose of this Inner Healing Spiritual Growth Program. I willingly commit to maintain confidentiality, walk in openness, and honor leadership. I open my heart for God to work in my life.
+    </div>
+  `;
+
+  sigCanvas = $('sigCanvas');
+  sigCtx = sigCanvas.getContext('2d');
+
+  const wrap = $('sigWrap');
+  const dpr = window.devicePixelRatio || 1;
+  sigCanvas.width = wrap.offsetWidth * dpr;
+  sigCanvas.height = 200 * dpr;
+  sigCanvas.style.height = '200px';
+  sigCtx.scale(dpr, dpr);
+  sigCtx.strokeStyle = '#0b1e3d';
+  sigCtx.lineWidth = 2.5;
+  sigCtx.lineCap = 'round';
+  sigCtx.lineJoin = 'round';
+
+  if (sigData) {
+    const img = new Image();
+    img.onload = () => sigCtx.drawImage(img, 0, 0, wrap.offsetWidth, 200);
+    img.src = sigData;
+    $('sigHint').style.display = 'none';
+  }
+
+  function pos(e) {
+    const r = sigCanvas.getBoundingClientRect();
+    const s = e.touches ? e.touches[0] : e;
+    return { x: s.clientX - r.left, y: s.clientY - r.top };
+  }
+
+  sigCanvas.addEventListener('pointerdown', e => {
+    sigIsDrawing = true;
+    const p = pos(e);
+    sigCtx.beginPath();
+    sigCtx.moveTo(p.x, p.y);
+    $('sigHint').style.display = 'none';
+    sigCanvas.setPointerCapture(e.pointerId);
+  });
+  sigCanvas.addEventListener('pointermove', e => {
+    if (!sigIsDrawing) return;
+    e.preventDefault();
+    const p = pos(e);
+    sigCtx.lineTo(p.x, p.y);
+    sigCtx.stroke();
+    sigHasContent = true;
+    btn.disabled = false;
+  });
+  const endDraw = () => {
+    if (!sigIsDrawing) return;
+    sigIsDrawing = false;
+    sigData = sigCanvas.toDataURL('image/png');
+  };
+  sigCanvas.addEventListener('pointerup', endDraw);
+  sigCanvas.addEventListener('pointercancel', endDraw);
+
+  $('sigClear').addEventListener('click', () => {
+    const w = wrap.offsetWidth;
+    sigCtx.clearRect(0, 0, w, 200);
+    sigData = null;
+    sigHasContent = false;
+    btn.disabled = true;
+    $('sigHint').style.display = '';
+  });
+}
+
+// ── Done ──────────────────────────────────────────────────────────────────────
+function renderDone(card, btn) {
+  $('navRow').style.display = 'none';
+  $('appHeader').style.display = 'none';
+  card.style.minHeight = '100vh';
+  card.style.margin = '0';
+  card.style.borderRadius = '0';
+  card.style.justifyContent = 'center';
+
+  card.innerHTML = `
+    <div class="done-wrap">
+      <div class="done-icon">🙏</div>
+      <div class="done-title">Agreement Submitted</div>
+      <div class="done-sub">
+        Thank you, <strong>${esc(formData.name.split(' ')[0])}</strong>.<br>
+        Your commitment has been received and recorded.
+      </div>
+      ${submissionRef ? `
+        <div class="done-ref">
+          <div class="done-ref-label">Confirmation Reference</div>
+          <div class="done-ref-code">${submissionRef}</div>
+        </div>
+      ` : ''}
+      <div class="done-prayer">
+        "O God, search me and know my heart; test me and know my ways;<br>
+        see if there is any wicked way in me,<br>
+        and lead me in the everlasting way."<br><br>
+        — Psalm 139:23–24
+      </div>
+    </div>
+  `;
+}
+
+// ── Navigation ────────────────────────────────────────────────────────────────
+$('btnNext').addEventListener('click', async () => {
+  if (step === INFO_STEP) {
+    formData.name        = $('inp-name').value.trim();
+    formData.phone       = $('inp-phone').value.trim();
+    formData.email       = $('inp-email').value.trim();
+    formData.date        = $('inp-date').value;
+    formData.groupLeader = $('inp-leader').value.trim();
+  }
+  if (step === SIG_STEP) {
+    await doSubmit();
+    return;
+  }
+  step++;
+  render();
+});
+
+$('btnBack').addEventListener('click', () => {
+  if (step > 0) { step--; render(); }
+});
+
+// ── Submit ────────────────────────────────────────────────────────────────────
+async function doSubmit() {
+  const btn = $('btnNext');
+  btn.textContent = 'Submitting…';
+  btn.disabled = true;
+
+  const payload = {
+    name:        formData.name,
+    phone:       formData.phone,
+    email:       formData.email,
+    date:        formData.date,
+    groupLeader: formData.groupLeader,
+    signature:   sigData,
+    submittedAt: serverTimestamp(),
+    agreements:  Object.fromEntries(
+      AGREEMENTS.map(a => [a.id, checked[a.id] ? [...checked[a.id]] : []])
+    ),
+  };
+
+  try {
+    const docRef = await addDoc(collection(db, 'retreat2026_consents'), payload);
+    submissionRef = docRef.id.substring(0, 8).toUpperCase();
+  } catch (e) {
+    console.warn('Firestore unavailable, generating local ref:', e);
+    submissionRef = Date.now().toString(36).toUpperCase().slice(-6);
+  }
+
+  step = DONE_STEP;
+  render();
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+render();
+</script>
+</body>
+</html>

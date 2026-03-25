@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOC Inner Healing Retreat — Team Checklist</title>
+  <style>
+    :root {
+      --blue: #0b1e3d;
+      --blue-mid: #162f5c;
+      --blue-light: #1e4080;
+      --gold: #b8912a;
+      --gold-light: #d4a93a;
+      --green: #1e6b2e;
+      --green-light: #27913f;
+      --red: #b52b1e;
+      --gray: #eef1f7;
+      --gray-dark: #e2e6f0;
+      --border: #c8d0e0;
+      --text: #0e1828;
+      --muted: #556070;
+      --white: #ffffff;
+      --shadow: 0 2px 14px rgba(11,30,61,0.13);
+      --shadow-lg: 0 4px 24px rgba(11,30,61,0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--gray);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(160deg, var(--blue) 0%, var(--blue-mid) 60%, var(--blue-light) 100%);
+      color: white;
+      padding: 22px 20px 18px;
+      text-align: center;
+      box-shadow: 0 3px 20px rgba(0,0,0,0.28);
+    }
+    header h1 { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.3px; line-height: 1.2; }
+    header p  { font-size: 0.82rem; opacity: 0.78; margin-top: 5px; }
+    .retreat-dates {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 20px;
+      padding: 5px 18px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Name tag bar ── */
+    .name-tag-wrap {
+      padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: var(--blue);
+      color: white;
+      position: sticky; top: 0; z-index: 50;
+    }
+    .name-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 20px;
+      padding: 5px 14px; font-size: 0.82rem;
+      font-weight: 700; color: white;
+    }
+    .change-name {
+      font-size: 0.76rem; color: rgba(255,255,255,0.7);
+      cursor: pointer; text-decoration: underline;
+      padding: 6px; /* larger tap target */
+    }
+    .name-tag-wrap > div:first-child {
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    /* ── Sync indicator ── */
+    .sync-dot {
+      display: inline-block; width: 8px; height: 8px;
+      border-radius: 50%; background: rgba(255,255,255,0.35);
+      margin-right: 4px; transition: background 0.3s; flex-shrink: 0;
+    }
+    .sync-dot.live { background: #4ade80; }
+    .sync-dot.syncing { background: #fbbf24; animation: pulse 0.8s infinite; }
+    .sync-dot.offline { background: #fb923c; }
+    #syncStatus { font-size: 0.73rem; color: rgba(255,255,255,0.7); }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+    /* ── Overall progress bar ── */
+    .overall-progress {
+      background: white;
+      padding: 14px 20px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .overall-progress h3 { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; font-weight: 700; }
+    .overall-progress .numbers { font-size: 1.5rem; font-weight: 800; color: var(--blue); line-height: 1; }
+    .progress-bar-wrap { background: var(--gray-dark); border-radius: 99px; height: 8px; margin-top: 10px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--green), var(--green-light)); transition: width 0.4s ease; }
+
+    /* ── Controls ── */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 14px;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+    .controls label { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .controls select, .controls input {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 1rem; /* ≥16px prevents iOS zoom */
+      color: var(--text);
+      background: white;
+      outline: none;
+      flex: 1;
+      min-width: 120px;
+    }
+    .controls select:focus, .controls input:focus { border-color: var(--blue-light); }
+
+    /* ── Day tabs — horizontal scroll on mobile ── */
+    .day-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 14px;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .day-tabs::-webkit-scrollbar { display: none; }
+    .day-tab {
+      padding: 9px 16px;
+      border-radius: 22px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid var(--border);
+      background: white;
+      color: var(--muted);
+      transition: all 0.15s;
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-height: 38px;
+    }
+    .day-tab.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: white;
+    }
+    .day-tab:active { opacity: 0.8; }
+
+    /* ── Main content ── */
+    main { padding: 12px; max-width: 900px; margin: 0 auto; }
+
+    /* ── Department card ── */
+    .dept-card {
+      background: white;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .dept-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 16px;
+      cursor: pointer;
+      user-select: none;
+      gap: 10px;
+      min-height: 60px; /* generous tap target */
+    }
+    .dept-header:active { background: var(--gray); }
+    .dept-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+    .dept-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem; flex-shrink: 0;
+    }
+    .dept-info h2 { font-size: 0.92rem; font-weight: 800; color: var(--blue); line-height: 1.25; }
+    .dept-info .dept-meta { font-size: 0.72rem; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+    .dept-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .dept-badge {
+      font-size: 0.72rem; font-weight: 800;
+      padding: 4px 11px; border-radius: 99px;
+    }
+    .dept-badge.complete { background: #dcfce7; color: var(--green); }
+    .dept-badge.partial  { background: #fef3c7; color: #92400e; }
+    .dept-badge.empty    { background: var(--gray-dark); color: var(--muted); }
+    .dept-chevron { color: var(--muted); font-size: 1rem; transition: transform 0.2s; }
+    .dept-card.open .dept-chevron { transform: rotate(180deg); }
+
+    .dept-progress-bar-wrap { background: var(--gray-dark); height: 3px; }
+    .dept-progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--green), var(--green-light)); transition: width 0.4s ease; }
+
+    /* ── Task groups inside card ── */
+    .dept-body { display: none; padding: 0 14px 14px; }
+    .dept-card.open .dept-body { display: block; }
+
+    .phase-label {
+      font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.8px; color: var(--muted);
+      padding: 12px 0 6px;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 4px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center; /* center-align for easier tapping */
+      gap: 14px;
+      padding: 13px 4px;
+      border-bottom: 1px solid #edf0f7;
+      transition: background 0.1s;
+      border-radius: 8px;
+      min-height: 48px; /* 48px minimum tap target */
+      cursor: pointer;
+    }
+    .task-item:last-child { border-bottom: none; }
+    .task-item:active { background: var(--gray); }
+
+    .task-checkbox {
+      width: 26px; height: 26px; border-radius: 8px;
+      border: 2.5px solid var(--border);
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s; background: white;
+    }
+    .task-checkbox.checked {
+      background: var(--green);
+      border-color: var(--green);
+    }
+    .task-checkbox.checked::after {
+      content: '✓';
+      color: white;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .task-text-wrap { flex: 1; min-width: 0; }
+    .task-text {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .task-item.done .task-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .task-by {
+      font-size: 0.72rem;
+      color: var(--green-light);
+      margin-top: 3px;
+      font-weight: 700;
+    }
+    .task-note {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 3px;
+      font-style: italic;
+      line-height: 1.35;
+    }
+    .task-item.done .task-note { opacity: 0.5; }
+    .task-meta {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+      margin-bottom: 4px;
+    }
+    .task-id-badge {
+      font-size: 0.65rem; font-weight: 800; letter-spacing: 0.4px;
+      background: var(--gray-dark); color: var(--muted);
+      border-radius: 5px; padding: 2px 6px;
+    }
+    .task-prio {
+      font-size: 0.65rem; font-weight: 800; border-radius: 5px; padding: 2px 6px;
+    }
+    .task-prio.high { background: #fee2e2; color: #b91c1c; }
+    .task-prio.med  { background: #fef9c3; color: #854d0e; }
+    .task-time {
+      font-size: 0.68rem; font-weight: 600; color: var(--blue-light);
+    }
+
+    /* ── Google Sign-In screen ── */
+    .signin-screen {
+      display: none;
+      position: fixed; inset: 0;
+      background: linear-gradient(160deg, var(--blue) 0%, var(--blue-mid) 60%, #0f2d5e 100%);
+      z-index: 200;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .signin-screen.show { display: flex; }
+    .signin-logo {
+      font-size: 3rem; margin-bottom: 16px;
+    }
+    .signin-title {
+      font-size: 1.4rem; font-weight: 800; color: white;
+      margin-bottom: 6px; line-height: 1.2;
+    }
+    .signin-subtitle {
+      font-size: 0.85rem; color: rgba(255,255,255,0.65);
+      margin-bottom: 36px; line-height: 1.5;
+    }
+    .signin-btn {
+      display: flex; align-items: center; gap: 12px;
+      background: white; color: #1f1f1f;
+      border: none; border-radius: 12px;
+      padding: 14px 24px; font-size: 1rem; font-weight: 600;
+      cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+      transition: transform 0.15s, box-shadow 0.15s;
+      width: 100%; max-width: 300px; justify-content: center;
+    }
+    .signin-btn:active { transform: scale(0.97); box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+    .signin-btn img { width: 22px; height: 22px; }
+
+    /* ── Avatar in name bar ── */
+    .user-avatar {
+      width: 30px; height: 30px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.4);
+      object-fit: cover; flex-shrink: 0;
+    }
+    .user-avatar-fallback {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 800; color: white;
+      flex-shrink: 0;
+    }
+    .signout-btn {
+      font-size: 0.72rem; color: rgba(255,255,255,0.6);
+      cursor: pointer; text-decoration: underline; padding: 6px;
+    }
+
+    .hidden { display: none !important; }
+    .empty-msg { text-align: center; padding: 48px 20px; color: var(--muted); font-size: 0.9rem; }
+
+    /* ── Desktop tweaks ── */
+    @media (min-width: 640px) {
+      header h1 { font-size: 1.6rem; }
+      header p  { font-size: 0.88rem; }
+      main { padding: 18px; }
+      .dept-header { padding: 16px 20px; }
+      .dept-body { padding: 0 20px 16px; }
+      .task-item { padding: 10px 4px; }
+      .signin-btn { max-width: 280px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <h1>Body of Christ Harvest Ministry</h1>
+  <p>Inner Healing Retreat — Leadership & Volunteer Checklist</p>
+  <div class="retreat-dates">March 26 – 30, 2026</div>
+</header>
+
+<!-- Google Sign-In screen (shown when logged out) -->
+<div class="signin-screen" id="signinScreen">
+  <div class="signin-logo">✝️</div>
+  <div class="signin-title">Body of Christ<br>Harvest Ministry</div>
+  <div class="signin-subtitle">Inner Healing Retreat<br>Leadership & Volunteer Checklist<br><br>Sign in to track your tasks and<br>see your team's progress in real time.</div>
+  <button class="signin-btn" id="googleSignInBtn">
+    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" />
+    Continue with Google
+  </button>
+</div>
+
+<!-- Name tag bar (sticky, shown when logged in) -->
+<div class="name-tag-wrap" id="nameTagBar">
+  <div>
+    <span class="sync-dot" id="syncDot"></span>
+    <span id="syncStatus">Connecting…</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <div class="user-avatar-fallback" id="userAvatarFallback"></div>
+    <img class="user-avatar hidden" id="userAvatar" src="" alt="" />
+    <span class="name-tag" id="nameTagDisplay">—</span>
+    <span class="signout-btn" id="signOutBtn">sign out</span>
+  </div>
+</div>
+
+<!-- Overall progress -->
+<div class="overall-progress" id="overallProgressSection">
+  <h3>Overall Retreat Progress</h3>
+  <div class="numbers"><span id="totalDone">0</span> / <span id="totalAll">0</span> tasks complete</div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="overallBar" style="width:0%"></div>
+  </div>
+</div>
+
+<!-- Controls -->
+<div class="controls" id="controlsSection">
+  <label>Dept:</label>
+  <select id="filterDept">
+    <option value="all">All Departments</option>
+    <option value="admin">Administration & Coordination</option>
+    <option value="ops">Operations & Hospitality</option>
+    <option value="media">Media</option>
+    <option value="spiritual">Spiritual Care</option>
+  </select>
+  <label>Person:</label>
+  <input type="text" id="filterPerson" placeholder="Filter by name…" style="max-width:160px;" />
+</div>
+
+<!-- Day tabs -->
+<div class="day-tabs" id="dayTabsSection">
+  <button class="day-tab" data-day="pre">Pre-Retreat</button>
+  <button class="day-tab active" data-day="mar26">Thu Mar 26</button>
+  <button class="day-tab" data-day="mar27">Fri Mar 27</button>
+  <button class="day-tab" data-day="mar28">Sat Mar 28</button>
+  <button class="day-tab" data-day="mar29">Sun Mar 29</button>
+  <button class="day-tab" data-day="mar30">Mon Mar 30</button>
+  <button class="day-tab" data-day="post">Post-Retreat</button>
+  <button class="day-tab" data-day="all-days">View All</button>
+</div>
+
+<!-- Main -->
+<main id="main"></main>
+
+
+<!-- Firebase -->
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js';
+import {
+  getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection
+} from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js';
+import {
+  getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+} from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBmYosjWaGpoeqtUiFyzQnsWXDbbatrFb4",
+  authDomain: "boc-21-fast.firebaseapp.com",
+  projectId: "boc-21-fast",
+  storageBucket: "boc-21-fast.firebasestorage.app",
+  messagingSenderId: "43383321337",
+  appId: "1:43383321337:web:4096d70b289761cd016828"
+};
+
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+const auth = getAuth(app);
+
+// ─── Data ────────────────────────────────────────────────────────────────────
+const DAYS = ['mar26','mar27','mar28','mar29','mar30'];
+const DAY_LABELS = { mar26:'Thu Mar 26', mar27:'Fri Mar 27', mar28:'Sat Mar 28', mar29:'Sun Mar 29', mar30:'Mon Mar 30' };
+
+const DEPARTMENTS = [
+  {
+    id: 'admin-coord', dept: 'admin', color: '#1a3a6b', icon: '🗂️',
+    name: 'Administration & Coordination',
+    leader: 'Meazi', volunteers: 'Eve, Liya, Fortuna',
+    tasks: {
+      pre: [
+        'Coordinate overall retreat administration',
+        'Supervise administration teams',
+        'Ensure communication between departments',
+        'Oversee registration and participant records',
+        'Monitor retreat schedule and planning progress',
+        'Coordinate planning and retreat execution',
+        'Ensure all teams understand their assignments',
+      ],
+      daily: [
+        'Monitor daily retreat flow and schedule',
+        'Assist leadership in resolving operational issues',
+      ],
+    }
+  },
+  {
+    id: 'hotel-coord', dept: 'admin', color: '#2a5298', icon: '🏨',
+    name: 'Hotel Coordination',
+    leader: 'Selam ATL', volunteers: 'Marti, Abenezer, Fortuna',
+    tasks: {
+      pre: [
+        'Communicate with hotel management',
+        'Confirm participant room reservations',
+      ],
+      mar26: [
+        'Coordinate arrival and check-in procedures',
+        'Ensure hotel policies are communicated to participants',
+      ],
+      daily: [
+        'Handle accommodation issues during the retreat',
+      ],
+    }
+  },
+  {
+    id: 'room-assign', dept: 'admin', color: '#34495e', icon: '🛏️',
+    name: 'Room Assignment',
+    leader: 'Marti & Eve', volunteers: 'Grace, Liya, Meti, Meazi',
+    tasks: {
+      pre: [
+        'Assign participants to rooms',
+        'Maintain accurate room assignment records',
+        'Provide room lists to administration and hotel staff',
+        'Distribute room assignment lists to all attendees',
+      ],
+      mar26: [
+        'Coordinate with check-in team during arrival',
+        'Assist participants with room-related concerns',
+      ],
+    }
+  },
+  {
+    id: 'check-in', dept: 'admin', color: '#8e44ad', icon: '✅',
+    name: 'Check-In Team',
+    leader: 'Mafi & Eve', volunteers: 'Marty, Selam ATL, Emy, Mafi, Cookie',
+    tasks: {
+      mar26: [
+        'Welcome participants at arrival',
+        'Confirm registration and attendance',
+        'Provide retreat materials, name tags and schedules',
+        'Direct participants to hotel rooms',
+        'Answer basic questions from attendees',
+      ],
+    }
+  },
+  {
+    id: 'materials', dept: 'admin', color: '#16a085', icon: '📋',
+    name: 'Materials & Teaching Support',
+    leader: 'Mafi & Eve', volunteers: 'Marty, Selam ATL, Mahi, Cookie',
+    tasks: {
+      pre: [
+        'Meet with pastor and teaching ministers to gather materials and outlines',
+        'Organize PowerPoint slides for each teaching session',
+        'Prepare teaching materials and handouts',
+        'Ensure scripture references, teaching points, and visuals are correctly formatted',
+        'Coordinate with media team to ensure presentation equipment is ready',
+        'Prepare backup copies of all teaching materials',
+        'Ensure presentations are saved and organized for easy access during sessions',
+      ],
+      daily: [
+        'Assist pastor with loading and presenting slides during teaching sessions',
+        'Ensure session materials are available and distributed before each session',
+        'Ensure slides advance correctly and follow the teaching flow',
+        'Coordinate with AV team for projector and screen setup',
+        'Provide pastor with any additional materials needed during teaching',
+        'Make quick updates to slides if adjustments are needed',
+      ],
+      post: [
+        'Collect and organize final teaching materials used during the retreat',
+        'Save presentations and documents in the church media archive',
+        'Provide copies of teaching materials to church leadership if requested',
+        'Assist media team with providing slides for video editing if needed',
+      ],
+    }
+  },
+  {
+    id: 'daily-report', dept: 'admin', color: '#d35400', icon: '📊',
+    name: 'Daily Reporting Team',
+    leader: 'Grace', volunteers: 'Liya, Brook',
+    tasks: {
+      daily: [
+        'Record retreat activities and sessions',
+        'Track participant attendance',
+        'Prepare daily summary report',
+        'Provide documentation for retreat evaluation',
+        'Assist leadership with administrative documentation',
+      ],
+    }
+  },
+  {
+    id: 'logistics', dept: 'ops', color: '#27ae60', icon: '📦',
+    name: 'Logistics Lead',
+    leader: 'Mismak & Micki', volunteers: 'Mesfin, Martha, Selam ATL, Emy, Heni, Mismack, Hareg',
+    tasks: {
+      pre: [
+        {t:'Confirm venue access, floor plan, and room readiness requirements', p:'high', time:'10:00–12:00', n:'Coordinate with Hotel Coordination leadership', id:'LG-01'},
+        {t:'Finalize volunteer coverage map and logistics contact tree', p:'high', time:'13:00–17:00', n:'Confirm primary and backup leads for every shift', id:'LG-02'},
+        {t:'Inspect chairs, tables, projector, and prayer-space setup needs', p:'high', time:'11:00–13:00', n:'Align room setup with ministry flow', id:'LG-05'},
+        {t:'Print logistics contacts, venue map, signage list, and emergency numbers', p:'medium', time:'09:30–11:00', n:'Keep one copy at check-in and one with logistics leads', id:'LG-07'},
+      ],
+      mar26: [
+        {t:'Morning logistics briefing and issue review', p:'high', time:'07:30–07:50', n:'Review schedule, responsibilities, and escalation paths', id:'LG-10'},
+        {t:'Session room readiness before opening session', p:'high', time:'08:00–08:45', n:'Check seating, projector, microphones, and prayer materials', id:'LG-11'},
+      ],
+      daily: [
+        {t:'End-of-day logistics review and next-day reset', p:'medium', time:'20:30–21:00', n:'Capture issues, action items, and next-day adjustments', id:'LG-16'},
+      ],
+      post: [
+        {t:'Post-retreat venue closeout and report handoff to leadership', p:'medium', time:'19:30', n:'Submit final logistics notes, issues, and recommendations', id:'LG-18'},
+      ],
+    }
+  },
+  {
+    id: 'transport', dept: 'ops', color: '#2980b9', icon: '🚌',
+    name: 'Transportation',
+    leader: 'Mismack, Heni & Miki',
+    volunteers: 'Abenezer, Helen, Yayineabeba, Mafi, Cookie, Fortuna, Yordi, Brookea, Hermela, Birtawit, Netsi PA, Weinnie, Aster Alemu, Gigi, Mismack',
+    tasks: {
+      pre: [
+        {t:'Finalize airport pickup roster and driver assignments', p:'high', time:'09:00–18:00', n:'Use airport pickup spreadsheet to assign vehicles', id:'LG-03'},
+        {t:'Share routes, hotel/venue addresses, and driver WhatsApp coordination', p:'medium', time:'18:30–19:30', n:'Include backup route and emergency contacts', id:'LG-04'},
+        {t:'Confirm opening-day airport arrivals & assign drivers for hotel check-in', p:'high', time:'18:00–20:00', n:'Reconfirm each driver assignment and pickup window', id:'LG-09'},
+      ],
+      mar26: [
+        {t:'Airport pickups and hotel transfers for opening-day arrivals', p:'high', time:'09:00–22:00', n:'Track actual arrival times and communicate delays', id:'LG-12'},
+      ],
+      daily: [
+        {t:'Daily transportation monitoring and issue escalation', p:'high', n:'Monitor drivers, arrivals, departures, and venue shuttles', id:'LG-14'},
+      ],
+    }
+  },
+  {
+    id: 'dinner', dept: 'ops', color: '#c0392b', icon: '🍽️',
+    name: 'Dinner Team',
+    leader: 'Hanin ATL', volunteers: 'Helu DMV, Selam Mengistu, Meazi, Sebe, Yayneabeba, Helen NC',
+    tasks: {
+      daily: [
+        'Communicate with catering company',
+        'Arrange tables and seating for dinner',
+        'Serve evening meals on a timely manner',
+        'Assist participants during meal service',
+        'Maintain cleanliness during and after dinner',
+        'Support kitchen or catering staff if necessary',
+      ],
+    }
+  },
+  {
+    id: 'lunch', dept: 'ops', color: '#e67e22', icon: '🥙',
+    name: 'Lunch Team',
+    leader: 'Yeshiye', volunteers: 'Azeb, Grace, Selam Worku, Aster G/M, Helen Portland, Lamrot',
+    tasks: {
+      mar27: ['Coordinate with catering company and distribute lunch meals', 'Serve lunch on a timely manner', 'Assist participants during lunch service', 'Maintain cleanliness in dining areas', 'Coordinate with refreshment team if necessary'],
+      mar28: ['Coordinate with catering company and distribute lunch meals', 'Serve lunch on a timely manner', 'Assist participants during lunch service', 'Maintain cleanliness in dining areas', 'Coordinate with refreshment team if necessary'],
+      mar29: ['Coordinate with catering company and distribute lunch meals', 'Serve lunch on a timely manner', 'Assist participants during lunch service', 'Maintain cleanliness in dining areas', 'Coordinate with refreshment team if necessary'],
+      mar30: ['Coordinate with catering company and distribute lunch meals', 'Serve lunch on a timely manner', 'Assist participants during lunch service', 'Maintain cleanliness in dining areas', 'Coordinate with refreshment team if necessary'],
+    }
+  },
+  {
+    id: 'refreshment', dept: 'ops', color: '#f39c12', icon: '☕',
+    name: 'Refreshment Team',
+    leader: 'Emy',
+    volunteers: 'Nia, Helu DMV, Cookie, Netsi PA, Soli, Meti, Meazi, Yordi, Hermela, Loid, Selam, Becca',
+    tasks: {
+      daily: [
+        'Prepare refreshment stations before morning sessions',
+        'Refill coffee, tea, water, and snacks throughout the day',
+        'Maintain cleanliness of refreshment area',
+        'Ensure refreshments are available during breaks',
+      ],
+    }
+  },
+  {
+    id: 'setup-cleanup', dept: 'ops', color: '#7f8c8d', icon: '🧹',
+    name: 'Setup & Cleanup Team',
+    leader: 'Zee & Abeselom',
+    volunteers: 'Abel, Ebba, Mesfin, Micky, Heni, Betty Heni, Brookea, Abesolom, Mismack, Yilma, Lidu, Endale, Helen Portland',
+    tasks: {
+      pre: [
+        {t:'Prepare setup/cleanup staffing schedule by session', p:'high', time:'14:00–17:00', n:'Assign team coverage for opening, meals, and prayer sessions', id:'LG-06'},
+        {t:'Complete pre-retreat venue setup and directional signage', p:'high', time:'15:00–20:00', n:'Rooms, tables, worship space, and traffic flow', id:'LG-08'},
+      ],
+      daily: [
+        {t:'Setup and reset rooms between sessions', p:'high', n:'Maintain clean and ready spaces throughout retreat', id:'LG-13'},
+        {t:'Coordinate meal-area traffic flow and hospitality handoffs', p:'medium', n:'Support lunch, dinner, and refreshment teams', id:'LG-15'},
+      ],
+      mar30: [
+        {t:'Final-day teardown, equipment return, and venue restore', p:'high', time:'15:00–19:00', n:'Return all spaces to original condition', id:'LG-17'},
+      ],
+    }
+  },
+  {
+    id: 'media', dept: 'media', color: '#8e44ad', icon: '🎥',
+    name: 'Media Team',
+    leader: 'Selam', volunteers: 'Abenezer, Fortuna, Naomi, Cookie, Loid, Ephrem, Nia',
+    tasks: {
+      pre: [
+        'Coordinate with retreat leadership and Media Director to understand schedule and key moments to capture',
+        'Prepare all media equipment (cameras, microphones, lighting, tripods, storage devices)',
+        'Test projectors, audio and video equipment before the retreat begins',
+        'Plan locations for recording testimonies and interviews',
+        'Coordinate with worship and teaching teams regarding media needs',
+        'Prepare branding elements (logos, lower thirds, title graphics)',
+        'Prepare backup copies of presentations and media files',
+      ],
+      daily: [
+        'Capture high-quality photos and videos of retreat activities and sessions',
+        'Record worship moments, prayer sessions, and teaching highlights',
+        'Capture testimonies from willing participants',
+        'Record short interviews and powerful ministry moments when appropriate',
+        'Post selected highlights to church social media platforms (if approved)',
+        'Ensure audio and visual recordings are clear and properly stored',
+        'Work respectfully during ministry sessions to avoid disruption',
+        'Organize and back up all media files',
+        'Operate slide presentations during teaching sessions',
+        'Coordinate with pastor and teaching leader to follow the presentation flow',
+      ],
+      post: [
+        'Edit and produce 5-minute testimony video for YouTube, TikTok & FB',
+        'Create 1-minute highlight video for future retreat promotion',
+        'Edit and organize photos and video clips from the retreat',
+        'Select the best photos capturing powerful retreat moments',
+        'Compile testimonies and impactful moments into finished media pieces',
+        'Deliver completed and edited media materials in a timely manner',
+        'Provide organized folders of photos, videos, and media files to church media leader',
+        'Ensure all final media content is properly labeled and archived',
+      ],
+    }
+  },
+  {
+    id: 'spiritual-care', dept: 'spiritual', color: '#c0392b', icon: '✝️',
+    name: 'Spiritual Care Department',
+    leader: 'Grace, Brooke & Liya', volunteers: 'Pastor Weinnie, Meti',
+    tasks: {
+      pre: [
+        'Provide spiritual oversight for retreat ministry',
+        'Coordinate prayer and worship sessions plan',
+      ],
+      daily: [
+        'Supervise spiritual care teams',
+        'Ensure ministry sessions align with biblical principles',
+        'Provide pastoral support to participants',
+      ],
+    }
+  },
+  {
+    id: 'prayer', dept: 'spiritual', color: '#e74c3c', icon: '🙏',
+    name: 'Prayer Leader',
+    leader: 'Meti', volunteers: 'Grace, Brookea, Emy, Meazi, Mercy, Mismack, Pastor Weinnie, Liya',
+    tasks: {
+      daily: [
+        'Lead morning prayer session',
+        'Provide prayer support during ministry times',
+        'Encourage spiritual preparation for participants',
+        'Support the spiritual atmosphere of the retreat',
+      ],
+    }
+  },
+  {
+    id: 'worship', dept: 'spiritual', color: '#9b59b6', icon: '🎵',
+    name: 'Worship Team',
+    leader: 'Abenezer', volunteers: 'Abeselom, Betty Canada, Loid, Cookie, Soli',
+    tasks: {
+      pre: [
+        'Complete worship rehearsals and preparation',
+        'Coordinate with media team for sound equipment setup',
+      ],
+      daily: [
+        'Lead worship songs during sessions',
+        'Coordinate with media team for sound setup',
+        'Support spiritual ministry during worship',
+      ],
+    }
+  },
+  {
+    id: 'communion', dept: 'spiritual', color: '#922b21', icon: '🍞',
+    name: 'Communion Team',
+    leader: 'Pastor Weinnie', volunteers: 'Liya, Grace, Betty Brook',
+    tasks: {
+      mar28: [
+        'Prepare bread and wine for communion',
+        'Arrange communion table and materials',
+        'Assist in distributing communion',
+        'Clean and store materials afterward',
+      ],
+    }
+  },
+  {
+    id: 'footwashing', dept: 'spiritual', color: '#6c3483', icon: '🪣',
+    name: 'Foot Washing Team',
+    leader: 'Meazi', volunteers: 'Liya, Grace, Eve, Emy, Hareg, Heni, Mismack, Brookea, Meti, Marty',
+    tasks: {
+      mar28: [
+        'Prepare basins, water, and towels',
+        'Assist participants during the ceremony',
+        'Maintain cleanliness and organization during ceremony',
+        'Clean and restore the area afterward',
+      ],
+    }
+  },
+  {
+    id: 'pastoral-assist', dept: 'spiritual', color: '#1a5276', icon: '📖',
+    name: 'Pastoral Care Assistant',
+    leader: 'Meazi', volunteers: 'Melat ATL',
+    tasks: {
+      daily: [
+        'Coordinate the pastor\'s schedule for the day',
+        'Ensure pastor arrives on time for sessions and ministry activities',
+        'Prepare teaching materials, Bible, microphone, and necessary ministry items',
+        'Coordinate with media team regarding microphones and presentations',
+        'Arrange transportation for the pastor if needed',
+        'Ensure the pastor\'s meals and refreshments are available',
+        'Provide a quiet and prepared space for prayer or preparation',
+        'Communicate any pastor needs to the appropriate department',
+        'Support the pastor during ministry sessions if assistance is required',
+      ],
+    }
+  },
+];
+
+// ─── Expand daily tasks into per-day entries ──────────────────────────────────
+function buildTaskList(dept, day) {
+  // day is one of: 'pre', 'mar26'..'mar30', 'post', or 'all-days'
+  const t = dept.tasks;
+  const result = []; // [{phase, tasks:[{id,text}]}]
+
+  const addPhase = (phase, label, items) => {
+    if (!items || items.length === 0) return;
+    result.push({ phase, label, items: items.map((item, i) => {
+      const isObj = typeof item === 'object' && item !== null;
+      return {
+        id:       `${dept.id}__${phase}__${i}`,
+        text:     isObj ? item.t    : item,
+        priority: isObj ? item.p    : null,
+        note:     isObj ? item.n    : null,
+        time:     isObj ? item.time : null,
+        taskId:   isObj ? item.id   : null,
+      };
+    })});
+  };
+
+  if (day === 'all-days') {
+    addPhase('pre', 'Pre-Retreat', t.pre);
+    for (const d of DAYS) {
+      const daily = t.daily || [];
+      const specific = t[d] || [];
+      addPhase(`${d}_daily`, `${DAY_LABELS[d]} — Daily`, daily);
+      addPhase(`${d}_specific`, `${DAY_LABELS[d]} — Day Tasks`, specific);
+    }
+    addPhase('post', 'Post-Retreat', t.post);
+  } else if (day === 'pre') {
+    addPhase('pre', 'Pre-Retreat Tasks', t.pre);
+  } else if (day === 'post') {
+    addPhase('post', 'Post-Retreat Tasks', t.post);
+  } else {
+    // specific day
+    addPhase(`${day}_daily`, 'Daily Recurring Tasks', t.daily);
+    addPhase(`${day}_specific`, 'Day-Specific Tasks', t[day]);
+  }
+
+  return result;
+}
+
+// ─── State ────────────────────────────────────────────────────────────────────
+let currentDay = 'mar26';
+let currentDept = 'all';
+let currentPerson = '';
+let userName = '';
+let checkState = {}; // id -> {completedBy, completedAt}
+let unsubscribe = null;
+
+// ─── DOM helpers ─────────────────────────────────────────────────────────────
+const $ = id => document.getElementById(id);
+const main = $('main');
+
+// ─── Google Auth ──────────────────────────────────────────────────────────────
+const provider = new GoogleAuthProvider();
+
+$('googleSignInBtn').addEventListener('click', async () => {
+  try {
+    $('googleSignInBtn').textContent = 'Signing in…';
+    $('googleSignInBtn').disabled = true;
+    await signInWithPopup(auth, provider);
+  } catch (e) {
+    console.error(e);
+    $('googleSignInBtn').innerHTML = '<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" style="width:22px;height:22px" /> Continue with Google';
+    $('googleSignInBtn').disabled = false;
+  }
+});
+
+$('signOutBtn').addEventListener('click', () => {
+  signOut(auth);
+  setUserUI(null);
+});
+
+
+function setUserUI(user) {
+  const name = user ? (user.displayName || user.email || 'User') : '';
+  userName = name;
+  $('nameTagDisplay').textContent = name.split(' ')[0]; // first name only in bar
+
+  const avatar = $('userAvatar');
+  const fallback = $('userAvatarFallback');
+  if (user?.photoURL) {
+    avatar.src = user.photoURL;
+    avatar.classList.remove('hidden');
+    fallback.classList.add('hidden');
+  } else {
+    fallback.textContent = name.charAt(0).toUpperCase();
+    fallback.classList.remove('hidden');
+    avatar.classList.add('hidden');
+  }
+
+  // Show/hide screens
+  $('signinScreen').classList.toggle('show', !user);
+  $('nameTagBar').style.display = user ? '' : 'none';
+  document.getElementById('overallProgressSection').style.display = user ? '' : 'none';
+  document.getElementById('controlsSection').style.display = user ? '' : 'none';
+  document.getElementById('dayTabsSection').style.display = user ? '' : 'none';
+  $('main').style.display = user ? '' : 'none';
+}
+
+// ─── localStorage helpers (instant persist, works offline) ───────────────────
+const LS_KEY = 'bocRetreat2026_checks';
+function lsLoad() {
+  try { return JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch { return {}; }
+}
+function lsSave(state) {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch {}
+}
+
+// ─── Firestore sync ───────────────────────────────────────────────────────────
+let firestoreOk = false;
+
+function setSyncStatus(status) {
+  const dot = $('syncDot');
+  const label = $('syncStatus');
+  if (status === 'live') {
+    dot.className = 'sync-dot live';
+    label.textContent = 'Live sync ✓';
+    firestoreOk = true;
+  } else if (status === 'syncing') {
+    dot.className = 'sync-dot syncing';
+    label.textContent = 'Syncing…';
+  } else {
+    dot.className = 'sync-dot offline';
+    label.textContent = 'Saved locally';
+    firestoreOk = false;
+  }
+}
+
+function startSync() {
+  setSyncStatus('syncing');
+  // Seed checkState from localStorage immediately so we're never empty
+  checkState = lsLoad();
+  renderAll();
+
+  const colRef = collection(db, 'retreat2026_checklist');
+  unsubscribe = onSnapshot(colRef, (snap) => {
+    // Firestore is source of truth when available
+    checkState = {};
+    snap.forEach(d => { checkState[d.id] = d.data(); });
+    lsSave(checkState); // keep local cache in sync
+    setSyncStatus('live');
+    renderAll();
+  }, (err) => {
+    console.warn('Firestore offline, using local storage:', err.code);
+    // Already seeded from localStorage above — just mark status
+    setSyncStatus('offline');
+  });
+}
+
+async function toggleTask(taskId, currentlyChecked) {
+  if (!auth.currentUser) { $('signinScreen').classList.add('show'); return; }
+
+  const sid = taskId.replace(/\//g, '_');
+  // Optimistic local update
+  if (currentlyChecked) {
+    delete checkState[sid];
+  } else {
+    checkState[sid] = { completedBy: userName, completedAt: new Date().toISOString() };
+  }
+  lsSave(checkState);
+  renderAll();
+
+  // Try to persist to Firestore in background
+  if (firestoreOk) {
+    try {
+      const ref = doc(db, 'retreat2026_checklist', sid);
+      if (currentlyChecked) { await deleteDoc(ref); }
+      else { await setDoc(ref, checkState[sid]); }
+    } catch (e) {
+      console.warn('Firestore write failed, kept locally:', e.code);
+      setSyncStatus('offline');
+    }
+  }
+}
+
+// ─── Rendering ────────────────────────────────────────────────────────────────
+function renderAll() {
+  const filterDept = currentDept;
+  const filterPerson = currentPerson.toLowerCase();
+
+  let totalDone = 0, totalAll = 0;
+
+  const visible = DEPARTMENTS.filter(d => filterDept === 'all' || d.dept === filterDept);
+
+  if (visible.length === 0) {
+    main.innerHTML = '<div class="empty-msg">No departments match your filter.</div>';
+    return;
+  }
+
+  const html = visible.map(dept => {
+    const groups = buildTaskList(dept, currentDay);
+    if (groups.length === 0) return '';
+
+    // flatten for counting / person filter
+    let deptDone = 0, deptAll = 0;
+    const groupsHtml = groups.map(g => {
+      const filteredItems = g.items.filter(item => {
+        if (!filterPerson) return true;
+        const state = checkState[item.id.replace(/\//g,'_')];
+        const byName = (state?.completedBy || '').toLowerCase();
+        return byName.includes(filterPerson);
+      });
+      if (filterPerson && filteredItems.length === 0) return '';
+      const items = filterPerson ? filteredItems : g.items;
+
+      const rowsHtml = items.map(item => {
+        const sid = item.id.replace(/\//g,'_');
+        const state = checkState[sid];
+        const done = !!state;
+        deptAll++; totalAll++;
+        if (done) { deptDone++; totalDone++; }
+        const byLine   = done ? `<div class="task-by">✓ ${state.completedBy}</div>` : '';
+        const noteHtml = item.note ? `<div class="task-note">${item.note}</div>` : '';
+        const metaHtml = (item.taskId || item.time || item.priority) ? `<div class="task-meta">${
+          item.taskId                    ? `<span class="task-id-badge">${item.taskId}</span>` : ''}${
+          item.priority === 'high'       ? `<span class="task-prio high">High</span>` : ''}${
+          item.priority === 'medium'     ? `<span class="task-prio med">Med</span>`  : ''}${
+          item.time                      ? `<span class="task-time">⏰ ${item.time}</span>` : ''
+        }</div>` : '';
+        return `
+          <div class="task-item ${done ? 'done' : ''}" data-id="${sid}" data-done="${done}">
+            <div class="task-checkbox ${done ? 'checked' : ''}"></div>
+            <div class="task-text-wrap">
+              ${metaHtml}
+              <div class="task-text">${item.text}</div>
+              ${noteHtml}
+              ${byLine}
+            </div>
+          </div>`;
+      }).join('');
+
+      if (!rowsHtml.trim()) return '';
+      return `<div class="phase-label">${g.label}</div>${rowsHtml}`;
+    }).join('');
+
+    if (!groupsHtml.trim()) return '';
+
+    const pct = deptAll > 0 ? Math.round((deptDone/deptAll)*100) : 0;
+    const badgeClass = pct === 100 ? 'complete' : deptDone > 0 ? 'partial' : 'empty';
+    const badgeText = pct === 100 ? '✓ Complete' : `${deptDone}/${deptAll}`;
+
+    return `
+      <div class="dept-card" data-dept-id="${dept.id}">
+        <div class="dept-header" onclick="toggleCard('${dept.id}')">
+          <div class="dept-left">
+            <div class="dept-icon" style="background:${dept.color}20">${dept.icon}</div>
+            <div class="dept-info">
+              <h2>${dept.name}</h2>
+              <div class="dept-meta">Leader: ${dept.leader} · ${dept.volunteers}</div>
+            </div>
+          </div>
+          <div class="dept-right">
+            <span class="dept-badge ${badgeClass}">${badgeText}</span>
+            <span class="dept-chevron">▾</span>
+          </div>
+        </div>
+        <div class="dept-progress-bar-wrap">
+          <div class="dept-progress-bar-fill" style="width:${pct}%;background:${dept.color}"></div>
+        </div>
+        <div class="dept-body">${groupsHtml}</div>
+      </div>`;
+  }).join('');
+
+  main.innerHTML = html || '<div class="empty-msg">No tasks for this day/filter combination.</div>';
+
+  // update overall progress
+  $('totalDone').textContent = totalDone;
+  $('totalAll').textContent = totalAll;
+  const overallPct = totalAll > 0 ? Math.round((totalDone/totalAll)*100) : 0;
+  $('overallBar').style.width = overallPct + '%';
+
+  // restore open cards
+  openCards.forEach(id => {
+    const card = document.querySelector(`.dept-card[data-dept-id="${id}"]`);
+    if (card) card.classList.add('open');
+  });
+
+  // attach click handlers for checkboxes
+  document.querySelectorAll('.task-item').forEach(row => {
+    row.addEventListener('click', () => {
+      const id = row.dataset.id;
+      const done = row.dataset.done === 'true';
+      toggleTask(id, done);
+    });
+  });
+}
+
+// ─── Open card state ──────────────────────────────────────────────────────────
+const openCards = new Set();
+window.toggleCard = (id) => {
+  if (openCards.has(id)) openCards.delete(id);
+  else openCards.add(id);
+  const card = document.querySelector(`.dept-card[data-dept-id="${id}"]`);
+  if (card) card.classList.toggle('open', openCards.has(id));
+};
+
+// ─── Day tabs ─────────────────────────────────────────────────────────────────
+document.querySelectorAll('.day-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.day-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentDay = btn.dataset.day;
+    renderAll();
+  });
+});
+
+// ─── Filters ──────────────────────────────────────────────────────────────────
+$('filterDept').addEventListener('change', e => { currentDept = e.target.value; renderAll(); });
+$('filterPerson').addEventListener('input', e => { currentPerson = e.target.value.trim(); renderAll(); });
+
+// ─── Init ─────────────────────────────────────────────────────────────────────
+// Hide all content until auth state is known
+$('nameTagBar').style.display = 'none';
+$('overallProgressSection').style.display = 'none';
+$('controlsSection').style.display = 'none';
+$('dayTabsSection').style.display = 'none';
+$('main').style.display = 'none';
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    setUserUI(user);
+    startSync();
+  } else {
+    setUserUI(null);
+    if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+    checkState = {};
+  }
+});
+</script>
+</body>
+</html>

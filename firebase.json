@@ -1,0 +1,20 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "firestore.rules",
+      "database.rules.json",
+      "Dockerfile",
+      "nginx.conf",
+      "**/.*"
+    ],
+    "rewrites": [
+      { "source": "/consent", "destination": "/consent.html" },
+      { "source": "**", "destination": "/index.html" }
+    ]
+  }
+}
